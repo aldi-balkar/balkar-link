@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import Button from '@/components/ui/Button';
 
 // Mock data - in a real app, this would come from the API
 const mockUserData = {

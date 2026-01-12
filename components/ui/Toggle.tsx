@@ -1,8 +1,6 @@
-import { InputHTMLAttributes } from 'react';
-
-interface ToggleProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
-  label: string;
-  description?: string;
+interface ToggleProps extends Readonly<React.InputHTMLAttributes<HTMLInputElement>> {
+  readonly label: string;
+  readonly description?: string;
 }
 
 export default function Toggle({
@@ -13,7 +11,7 @@ export default function Toggle({
   checked,
   ...props
 }: ToggleProps) {
-  const toggleId = id || label.toLowerCase().replace(/\s+/g, '-');
+  const toggleId = id || label.toLowerCase().replaceAll(/\s+/g, '-');
 
   return (
     <div className={`flex items-start ${className}`}>

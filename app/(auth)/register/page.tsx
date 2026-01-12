@@ -102,10 +102,10 @@ export default function RegisterPage() {
             )}
 
             {/* Account Type Selection */}
-            <div>
-              <label className="block text-sm font-medium text-text-primary mb-3">
+            <fieldset>
+              <legend className="block text-sm font-medium text-text-primary mb-3">
                 Account Type
-              </label>
+              </legend>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <button
                   type="button"
@@ -148,7 +148,7 @@ export default function RegisterPage() {
                   </div>
                 </button>
               </div>
-            </div>
+            </fieldset>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <Input
@@ -165,7 +165,7 @@ export default function RegisterPage() {
                 label="Username"
                 type="text"
                 value={username}
-                onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))}
+                onChange={(e) => setUsername(e.target.value.toLowerCase().replaceAll(/[^a-z0-9_]/g, ''))}
                 placeholder="yourname"
                 required
                 autoComplete="username"
@@ -269,6 +269,7 @@ export default function RegisterPage() {
                       htmlFor="disability-proof"
                       className="flex flex-col items-center justify-center w-full h-40 sm:h-48 border-2 border-dashed border-slate-700 rounded-lg cursor-pointer hover:border-primary/50 hover:bg-slate-800/50 transition-all bg-slate-800/30"
                     >
+                      <span className="sr-only">Upload disability proof document</span>
                       <div className="flex flex-col items-center justify-center pt-5 pb-6 px-4">
                         <svg className="w-10 h-10 sm:w-12 sm:h-12 text-text-secondary mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />

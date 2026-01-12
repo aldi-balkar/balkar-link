@@ -37,7 +37,7 @@ export default function BillingPage() {
       <h2 className="text-2xl font-bold text-text-primary mb-6">Upgrade Your Plan</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         {PRICING_PLANS.map((plan, index) => (
-          <Card key={index} className="relative">
+          <Card key={plan.name} className="relative">
             {plan.badge && (
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
                 {plan.badge}
@@ -53,8 +53,8 @@ export default function BillingPage() {
               <span className="text-text-secondary">/month</span>
             </div>
             <ul className="space-y-3 mb-8">
-              {plan.features.map((feature, featureIndex) => (
-                <li key={featureIndex} className="flex items-start">
+              {plan.features.map((feature) => (
+                <li key={feature} className="flex items-start">
                   <svg
                     className="w-5 h-5 text-primary mt-0.5 mr-2 flex-shrink-0"
                     fill="none"

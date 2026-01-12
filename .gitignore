@@ -24,6 +24,15 @@ yarn-error.log*
 
 # local env files
 .env*.local
+.env
+
+# database files and credentials
+/database/*.sql
+/database/*.sh
+database/
+
+# vscode settings with local paths
+.vscode/
 
 # vercel
 .vercel

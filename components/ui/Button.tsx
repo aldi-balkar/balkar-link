@@ -1,9 +1,9 @@
 import { ButtonHTMLAttributes, ReactNode } from 'react';
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost';
-  size?: 'sm' | 'md' | 'lg';
-  children: ReactNode;
+interface ButtonProps extends Readonly<ButtonHTMLAttributes<HTMLButtonElement>> {
+  readonly variant?: 'primary' | 'secondary' | 'ghost';
+  readonly size?: 'sm' | 'md' | 'lg';
+  readonly children: ReactNode;
 }
 
 export default function Button({

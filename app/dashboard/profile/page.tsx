@@ -46,10 +46,10 @@ export default function ProfilePage() {
             )}
           </div>
           <div>
-            <label htmlFor="avatar-upload">
-              <Button as="span" variant="secondary">
+            <label htmlFor="avatar-upload" className="inline-block">
+              <span className="inline-block px-4 py-2 bg-surface-light border border-border rounded-lg text-text-primary cursor-pointer hover:bg-surface transition-colors">
                 Upload Image
-              </Button>
+              </span>
               <input
                 id="avatar-upload"
                 type="file"

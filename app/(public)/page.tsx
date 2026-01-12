@@ -7,7 +7,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
-import { APP_NAME, APP_DOMAIN, FEATURES, PRICING_PLANS } from '@/lib/constants';
+import { APP_DOMAIN, FEATURES, PRICING_PLANS } from '@/lib/constants';
 
 export default function LandingPage() {
   const [username, setUsername] = useState('');
@@ -32,7 +32,7 @@ export default function LandingPage() {
               </div>
               
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-text-primary mb-6 leading-tight">
-                Your Inclusive
+                Your Inclusive{' '}
                 <span className="block gradient-text mt-2">Link-in-Bio</span>
               </h1>
               
@@ -71,7 +71,7 @@ export default function LandingPage() {
               </div>
 
               <p className="text-sm text-text-secondary flex items-center justify-center lg:justify-start gap-2">
-                <span className="text-primary text-xl">⚡</span>
+                <span className="text-primary text-xl">⚡</span>{' '}
                 Free forever. No credit card required.
               </p>
             </div>
@@ -109,8 +109,8 @@ export default function LandingPage() {
             </div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              {FEATURES.map((feature, index) => (
-                <Card key={index} className="hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl group">
+              {FEATURES.map((feature) => (
+                <Card key={feature.title} className="hover:border-primary/50 transition-all duration-300 hover:scale-105 hover:shadow-xl group">
                   <div className="text-5xl sm:text-6xl mb-4 transform group-hover:scale-110 transition-transform" aria-hidden="true">
                     {feature.icon}
                   </div>
@@ -139,7 +139,7 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
             {PRICING_PLANS.map((plan, index) => (
-              <Card key={index} className={`relative hover:scale-105 transition-all duration-300 flex flex-col ${index === 1 ? 'border-primary shadow-2xl ring-2 ring-primary/30 mt-0 lg:scale-110 lg:z-10' : 'mt-6 lg:mt-8'}`}>
+              <Card key={plan.name} className={`relative hover:scale-105 transition-all duration-300 flex flex-col ${index === 1 ? 'border-primary shadow-2xl ring-2 ring-primary/30 mt-0 lg:scale-110 lg:z-10' : 'mt-6 lg:mt-8'}`}>
                 {plan.badge && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-slate-800 px-3 py-1 z-10">
                     <div className="bg-gradient-to-r from-primary to-emerald-400 text-white text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap shadow-lg">
@@ -158,8 +158,8 @@ export default function LandingPage() {
                     <span className="text-text-secondary text-sm sm:text-base">/month</span>
                   </div>
                   <ul className="space-y-3 mb-8">
-                    {plan.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-start text-sm sm:text-base">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start text-sm sm:text-base">
                         <svg
                           className="w-5 h-5 text-primary mt-0.5 mr-2 flex-shrink-0"
                           fill="none"
@@ -198,7 +198,7 @@ export default function LandingPage() {
             <div className="space-y-6">
               <Card className="hover:border-primary/30 transition-all hover:shadow-lg">
                 <h3 className="text-lg sm:text-xl font-semibold text-text-primary mb-2 flex items-center gap-2">
-                  <span className="text-2xl">💰</span>
+                  <span className="text-2xl">💰</span>{' '}
                   Is it really free?
                 </h3>
                 <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
@@ -208,7 +208,7 @@ export default function LandingPage() {
               </Card>
               <Card className="hover:border-primary/30 transition-all">
                 <h3 className="text-lg sm:text-xl font-semibold text-text-primary mb-2 flex items-center gap-2">
-                  <span className="text-2xl">♿</span>
+                  <span className="text-2xl">♿</span>{' '}
                   How do I qualify for the Disability plan?
                 </h3>
                 <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
@@ -218,7 +218,7 @@ export default function LandingPage() {
               </Card>
               <Card className="hover:border-primary/30 transition-all">
                 <h3 className="text-lg sm:text-xl font-semibold text-text-primary mb-2 flex items-center gap-2">
-                  <span className="text-2xl">🎯</span>
+                  <span className="text-2xl">🎯</span>{' '}
                   What makes this platform accessible?
                 </h3>
                 <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
